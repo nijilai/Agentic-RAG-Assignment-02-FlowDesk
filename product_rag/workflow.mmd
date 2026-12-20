@@ -1,0 +1,31 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	input_guardrail(input_guardrail)
+	research_agent(research_agent)
+	rerank(rerank)
+	grade_context(grade_context)
+	generate(generate)
+	output_guardrail(output_guardrail)
+	human_review(human_review)
+	finalise(finalise)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> input_guardrail;
+	generate --> output_guardrail;
+	grade_context -. &nbsp;answer&nbsp; .-> generate;
+	grade_context -. &nbsp;retry&nbsp; .-> research_agent;
+	input_guardrail -. &nbsp;blocked&nbsp; .-> __end__;
+	input_guardrail -. &nbsp;allowed&nbsp; .-> research_agent;
+	output_guardrail -.-> finalise;
+	output_guardrail -.-> human_review;
+	rerank --> grade_context;
+	research_agent --> rerank;
+	finalise --> __end__;
+	human_review --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
